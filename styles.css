@@ -1,0 +1,88 @@
+/* The handle lives in the empty space immediately left of each source line.
+ * Keep the hit target wider than the six visible dots: Notion's handle is
+ * easy to grab without having to land on a single pixel. */
+.notionlike-plugin .cm-line,
+.markdown-source-view .cm-line {
+  position: relative;
+}
+
+.markdown-source-view .cm-line::before {
+  /* Six real CSS circles: two columns by three rows. */
+  content: "";
+  position: absolute;
+  /* CM lines begin after the native line-number gutter. Place the visible
+   * dots in that gutter, just before the text, like Notion. */
+  left: -14px;
+  top: 50%;
+  width: 24px;
+  height: 22px;
+  transform: translate3d(20px, -50%, 0) scale(.92);
+  transform-origin: center;
+  color: var(--text-faint);
+  z-index: 20;
+  background-image:
+    radial-gradient(circle at 6px 4px, currentColor 1.35px, transparent 1.55px),
+    radial-gradient(circle at 15px 4px, currentColor 1.35px, transparent 1.55px),
+    radial-gradient(circle at 6px 11px, currentColor 1.35px, transparent 1.55px),
+    radial-gradient(circle at 15px 11px, currentColor 1.35px, transparent 1.55px),
+    radial-gradient(circle at 6px 18px, currentColor 1.35px, transparent 1.55px),
+    radial-gradient(circle at 15px 18px, currentColor 1.35px, transparent 1.55px);
+  background-repeat: no-repeat;
+  border-radius: var(--radius-s);
+  opacity: 0;
+  cursor: grab;
+  user-select: none;
+  pointer-events: auto;
+  letter-spacing: 0;
+  transition:
+    opacity 180ms cubic-bezier(.2, .7, .2, 1),
+    transform 180ms cubic-bezier(.2, .7, .2, 1),
+    background-color 120ms ease;
+  will-change: opacity, transform;
+}
+
+/* Keep the visual handle compact while making the whole left gutter/blank
+ * strip easy to grab, like Notion's block handle. */
+.markdown-source-view .cm-line::after {
+  content: "";
+  position: absolute;
+  left: -56px;
+  top: 0;
+  width: 60px;
+  height: 100%;
+  pointer-events: auto;
+  cursor: grab;
+  z-index: 19;
+}
+
+.markdown-source-view .cm-line:hover::before,
+.markdown-source-view .cm-line:focus-within::before,
+.markdown-source-view .cm-line.notionlike-drag-source::before,
+.markdown-source-view .cm-line.notionlike-drag-target::before {
+  opacity: 1;
+  transform: translate3d(20px, -50%, 0) scale(1);
+}
+
+.markdown-source-view .cm-line:hover::before {
+  /* Keep the six radial-gradient dots; only tint their backdrop on hover. */
+  background-color: var(--background-modifier-hover);
+}
+
+.markdown-source-view .cm-line.notionlike-selected {
+  background: var(--background-modifier-hover);
+  background: color-mix(in srgb, var(--interactive-accent) 13%, transparent);
+}
+
+.markdown-source-view .cm-line.notionlike-drag-source {
+  background: var(--background-modifier-hover);
+  background: color-mix(in srgb, var(--interactive-accent) 20%, transparent);
+}
+
+.markdown-source-view .cm-line.notionlike-drag-target {
+  box-shadow: inset 0 2px 0 var(--interactive-accent);
+}
+
+.notionlike-dragging,
+.notionlike-dragging * {
+  cursor: grabbing !important;
+}

@@ -1,0 +1,9 @@
+{
+  "id": "notionlike",
+  "name": "Notionlike",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "Notion-style multi-line and heading-section dragging for Markdown source views.",
+  "author": "Local",
+  "isDesktopOnly": false
+}
